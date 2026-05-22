@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "module_concept",
+  "title": "Module Concept Schema",
+  "description": "Schema for defining analog synth module concepts and their hardware components.",
+  "type": "object",
+  "properties": {
+    "frontmatter_targeting": {
+      "description": "Source files MUST contain the following YAML frontmatter to be processed by this schema.",
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "module_concept"
+        }
+      },
+      "required": ["schema"]
+    },
+    "expected_structure": {
+      "description": "Source files MUST adhere to the following structure.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "# Module Concept: <Module Name>",
+        "## Concept: A brief text description of the module.",
+        "## Components: A hierarchical bulleted list detailing the physical and logical components.",
+        "## Component concept outline: Detailed specifications for ports and interfaces.",
+        "### <Sub-component Name>",
+        "* Input Ports: List of input ports and their specifications (Purpose, Signal Type, Details)."
+      ]
+    },
+    "output_targets": {
+      "description": "Files that should be generated when this schema is processed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "description"]
+      },
+      "default": [
+        {
+          "path": "src/modules/<module_name_snake_case>.h",
+          "description": "C++ Header file defining the module interface."
+        }
+      ]
+    },
+    "generation_rules": {
+      "description": "Explicit instructions on how Gemini should translate the source Markdown into the Output Targets.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "1. Extract Name: Extract the module name from the `# Module Concept:` heading and convert it to snake_case for the filename, and PascalCase for the C++ class name.",
+        "2. Generate Header Structure: Create a standard C++ header guard (`#ifndef <MODULE_NAME>_H`).",
+        "3. Process Components: Read the `## Components` and `## Component concept outline` sections.",
+        "4. Generate Input Enums/Structs: For each Input Port defined in the concept outline, generate an appropriate C++ enum or struct member to represent that input within the module class.",
+        "5. Output: Write the generated C++ code to the target header file."
+      ]
+    }
+  }
+}

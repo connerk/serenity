@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema_template",
+  "title": "Schema Template",
+  "description": "Briefly describe what this schema is for.",
+  "type": "object",
+  "properties": {
+    "frontmatter_targeting": {
+      "description": "Source files MUST contain the following YAML frontmatter to be processed by this schema.",
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "<schema_name>"
+        }
+      },
+      "required": ["schema"]
+    },
+    "expected_structure": {
+      "description": "Source files MUST adhere to the following structure.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "# <Main Title>: The primary title of the document.",
+        "## <Section Name>: Description of what this section should contain.",
+        "  * <Data format>: e.g., A bulleted list, a code block, etc."
+      ]
+    },
+    "output_targets": {
+      "description": "Files that should be generated when this schema is processed.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "description"]
+      },
+      "default": [
+        {
+          "path": "<Output File 1 Path>",
+          "description": "Description of the file."
+        },
+        {
+          "path": "<Output File 2 Path>",
+          "description": "Description of the file."
+        }
+      ]
+    },
+    "generation_rules": {
+      "description": "Explicit instructions on how Gemini should translate the source Markdown into the Output Targets.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "1. Instruction 1: e.g., \"Extract the bulleted list under `## Components` and convert it into a C++ struct in `<Output File 1 Path>`.\"",
+        "2. Instruction 2: ..."
+      ]
+    }
+  }
+}
